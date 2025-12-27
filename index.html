@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller</title>
+    <style>
+        .dice-container{
+            border: 1px solid black;
+            max-width: fit-content;
+            padding: 10px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        #roll-button{
+            background-color: black;
+            color: aliceblue;
+            font-size: 20px;
+            padding: 5px 20px;
+            min-height: 45px;
+            border-radius: 40px;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        #dice-image{
+            height: 150px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dice Roller</h1>
+
+    <div class="dice-container">
+
+    <img src="dice-default.png" alt="dice" id="dice-image">
+
+    <button id="roll-button" onclick="rollDice()">Roll</button>
+    </div>
+
+    <p id="result"></p>
+
+    <script>
+        function rollDice(){
+        const imgElement = document.getElementById("dice-image");
+        const resultElement = document.getElementById("result");
+        const randomNum = Math.floor(Math.random() * 6) + 1;
+
+        resultElement.innerText = `Yay, you rolled the dice and got: ${randomNum}`;
+            
+        imgElement.src=`${randomNum}.png`
+        }
+        
+
+    </script>
+</body>
+</html>
